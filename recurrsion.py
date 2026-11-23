@@ -93,25 +93,53 @@
 ## WAP to flaten any given list
 
 
-ls=[4,[4,6],[[1,5],2]]
+##ls=[4,[4,6],[[1,5],2]]
 
 ##res=[]
-def flatten(ls):
-    res=[]
+##def flatten(ls):
+##    res=[]
+##    for i in ls:
+##        if type(i)==list:
+##            res+=flatten(i)
+##            
+##        else:
+##            res.append(i)
+##            
+##    return res
+##            
+##    
+##
+##    
+##print(flatten(ls))
+
+
+
+ls=[1,2,3,9,0,[0,5,7,8],[5,7,8,55],[3,6],1,9,[3,4,5,6]]
+
+def remove_duplicates(ls,checked=[]):
+    temp=[]
+    idx=0
     for i in ls:
-        if type(i)==list:
-            res+=flatten(i)
+        
+        if type(i) == list:
+            current_ele=remove_duplicates(i,checked)
+            ls.pop(idx)
+            if current_ele:
+                ls.insert(idx,current_ele)
             
         else:
-            res.append(i)
-            
-    return res
-            
+            if i not in checked:
+                checked.append(i)
+                ls.pop(idx)
+                temp.append(i)
+              
+        idx+=1
+    return temp
+      
+        
+remove_duplicates(ls)
+print("List without duplicates:\n",ls)
     
-
-    
-print(flatten(ls))
-
 
 
 
