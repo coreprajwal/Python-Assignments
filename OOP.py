@@ -88,15 +88,14 @@ class bankacc:
         self.bal=bal
         self.pin=pin
 
-    def deposit(self,name,ammount,pin):
+    def deposit(self,ammount,pin):
         if pin==self.pin:
             if ammount>0:
                 self.bal+=ammount
-                print("Updated Balance:",self.bal)
-            else:
-                print("Enter valid ammount according to balance")
+                return "Updated Balance:",self.bal
+            return "Enter valid ammount according to balance"
         else:
-            print("Invalid Pin!!")
+            return "Invalid Pin!!"
 
     def withdraw(self,ammount,pin):
         if pin==self.pin:
@@ -115,7 +114,7 @@ class bankacc:
 class savings(bankacc):
 
     def deposit(self,ammount,pin):
-        return super().deposit(name,ammount,pin) if ammount>500 else "Ammount not greater than 500"
+        return super().deposit(ammount,pin) if ammount>500 else "Ammount not greater than 500"
 
 
 class childAcc(savings):
@@ -124,7 +123,8 @@ class childAcc(savings):
     def __init__(self,name,bal,pin):
         self.iteration=0
         super().__init__(name,bal,pin)
-
+        
+    @staticmethod
     def update_transaction(self):
         if self.iteration>2:
             return False
@@ -134,11 +134,11 @@ class childAcc(savings):
 
     def deposit(self,ammount,pin):
         
-        return super().deposit(ammount,pin) if update_transaction(self) else "Iterations exceeded"
+        return super().deposit(ammount,pin) if self.update_transaction(self) else "Iterations exceeded"
 
     def withdraw(self,ammount,pin):
         
-        return super().withdraw(ammount,pin) if update_transaction(self) else "Iterations exceeded"
+        return super().withdraw(ammount,pin) if self.update_transaction(self) else "Iterations exceeded"
             
 
 
@@ -146,8 +146,16 @@ class childAcc(savings):
 
 c1=childAcc("Prajwal",5000,1288)
 print(c1.deposit(1000,1288))
-print(c1)
+print(c1.withdraw(1000,1288))
+print(c1.deposit(5000,1288))
+print(c1.withdraw(6000,1288))
 
+
+s1=savings("Suyash",3000,1222)
+print("\n",s1.withdraw(1000,1222))
+print("\n",s1.deposit(2000,1222))
+print("\n",s1.withdraw(501,1222))
+print("\n",s1.deposit(7000,1222))
 
 
 
